@@ -3,5 +3,6 @@ __pycache__/
 .DS_Store
 *.ARW
 *.arw
+!/samples/*.ARW
 /out/
 /fixed/

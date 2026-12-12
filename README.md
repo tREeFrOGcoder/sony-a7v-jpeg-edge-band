@@ -13,6 +13,7 @@
 - The measurements.
 - A way to check your own photos.
 - Two tools that repair affected JPEGs. They touch only those 144 rows and keep all metadata.
+- [Original files straight from the camera](samples/), one of them with its RAW.
 
 Found, measured and documented by [@tREeFrOGcoder](https://github.com/tREeFrOGcoder), first noticed in October 2026. Not acknowledged by Sony as of December 2026.
 
@@ -42,6 +43,28 @@ Found, measured and documented by [@tREeFrOGcoder](https://github.com/tREeFrOGco
 
 You see it where the bottom of the frame is smooth: sky, water, walls, out-of-focus backgrounds. In busy texture it is hard to see, but it is still there.
 
+## Hardware and settings
+
+For anyone who wants to reproduce it. These settings are recorded in the EXIF. They were the same in all 26 frames I checked (16:9 + DRO Lv5, July to December), apart from the lens and the look:
+
+| | |
+|---|---|
+| Body | Sony α7 V (ILCE-7M5), firmware 1.00 |
+| Lenses | Tamron 70-180mm F2.8 Di III VXD G2 (lens firmware 01.000), Sony FE 24-70mm F2.8 GM II (02.000) |
+| File format | RAW + JPEG: lossless compressed ARW (6.0) and Extra Fine JPEG, sRGB |
+| Aspect ratio | **16:9** |
+| D-Range Optimizer | **Lv5** |
+| Creative Look | ST, some frames NT. Sharpness 4, Sharpness Range 3, Clarity 1, everything else 0 |
+| Lens compensation | Shading Auto, chromatic aberration Auto, distortion Off |
+| Noise reduction | High ISO NR Normal |
+| Exposure | Manual, ISO 160–500 in the September–December frames |
+
+**Steps:**
+1. Set the aspect ratio to 16:9, DRO to Lv5, and the file format to RAW + JPEG.
+2. Fill the bottom of the frame with something smooth: an overcast sky, a plain wall, or an out-of-focus background.
+3. Zoom in on the bottom 150 pixel rows of the JPEG, or run the check below.
+4. Compare with 4:3 at the same settings: my 4:3 frames don't have it.
+
 ## Check your own photos
 
 Install the dependencies: `pip install -r requirements.txt`. That is numpy, pillow, rawpy ≥ 0.27 for A7 V ARW files, and jpeglib.
@@ -54,6 +77,7 @@ python3 rampscore.py path/to/DSC01234
 
 - A banded frame scores about 10–30 at the bottom edge.
 - The other three edges are the noise floor, about 1–7.
+- To try it, run `python3 rampscore.py samples/DSC08208`. It should print about 16 for the bottom and less than 1 for the other edges.
 
 **JPEG only (test shots).**
 1. Shoot an overcast sky or a plain wall at 16:9 + DRO Lv5.
@@ -120,6 +144,17 @@ The score fits a straight ramp, so it understates what `fix_band_raw.py` does to
 
 *The right edge of a vertical frame of sky, as displayed: in-camera vs `fix_band_raw.py`, at normal contrast and ×3. The light patch and the darker spots along the edge are the band.*
 
+## More examples
+
+![Four photos. Left: the whole frame with the crop marked. Middle: the crop from the in-camera JPEG at contrast ×3. Right: the same crop after fix_band_raw.py](figures/more_examples.jpg)
+
+*The red bars mark the affected 144 rows. Vertical shots are shown as stored, so the band is always at the bottom. Both crops of a photo use the same contrast settings.*
+
+- Along the edge the band is darker in some places and lighter in others. At normal contrast it looks like a smudge or a pale strip at the very edge.
+- The repair isn't perfect: in DSC09695 a faint light patch is left next to the horizon.
+
+**Originals.** Three of the photos on this page are in [samples/](samples/) as they came out of the camera, full EXIF included: DSC08208 (with its RAW), DSC09620 and DSC09786.
+
 ## What the band looks like in the data
 
 Each JPEG was compared with the brightness predicted from the same frame's RAW data:
@@ -163,7 +198,7 @@ If you have an α7 V, or another recent Sony body, a few test shots would answer
 **How to report.**
 1. Run `check_band.py`, or `rampscore.py` with the ARW.
 2. Open an issue with the output, the body, the firmware version and the settings.
-3. You don't need to upload photos. If you do, strip the location first: `exiftool -gps:all= file.jpg`.
+3. You don't need to upload photos. If you do, the original file is the most useful. Check it for a location first (`exiftool -gps:all file.jpg`), and remove it if there is one: `exiftool -gps:all= file.jpg`.
 
 ## Credit and license
 
@@ -171,6 +206,7 @@ If you have an α7 V, or another recent Sony body, a few test shots would answer
 - If you write about this or build on it, please link back to this repository. GitHub's "Cite this repository" button uses [CITATION.cff](CITATION.cff).
 - Code is under the [MIT License](LICENSE).
 - Figures and text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The original photos in [samples/](samples/) are © tREeFrOGcoder: use them to study, test or report on this issue, with credit. Please ask first for any other use.
 
 ---
 
@@ -186,7 +222,8 @@ If you have an α7 V, or another recent Sony body, a few test shots would answer
 **这个 repo 里有：**
 - 测量结果；
 - 检查方法；
-- 两个修复工具：只改这 144 行的亮度，元数据和预览全部保留，原图不动。
+- 两个修复工具：只改这 144 行的亮度，元数据和预览全部保留，原图不动；
+- `samples/` 里有三张相机直出的原图，其中一张带 RAW。
 
 截至 2026 年 12 月，索尼还没有确认这个问题。
 
@@ -198,3 +235,4 @@ If you have an α7 V, or another recent Sony body, a few test shots would answer
 - 測定結果
 - 確認方法
 - 修復ツール（その 144 行の輝度だけを直します）
+- カメラから出力したままの元ファイル（`samples/`、うち 1 枚は ARW 付き）
