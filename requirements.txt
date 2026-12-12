@@ -1,0 +1,4 @@
+numpy>=1.24
+pillow>=10
+jpeglib>=1.0      # DCT-domain read/write (fix_band.py, fix_band_raw.py)
+rawpy>=0.27       # ARW decoding (fix_band_raw.py, rampscore.py); tested with rawpy 0.27.1 / LibRaw 0.22.1

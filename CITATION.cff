@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you write about or build on this finding, please cite it as below."
+title: "Sony α7 V (ILCE-7M5): band along the bottom edge of in-camera JPEGs (16:9 + DRO) — measurements and repair tools"
+authors:
+  - alias: tREeFrOGcoder
+type: software
+repository-code: "https://github.com/tREeFrOGcoder/sony-a7v-jpeg-edge-band"
+license: MIT
+date-released: 2026-12-11
+keywords:
+  - Sony
+  - a7 V
+  - ILCE-7M5
+  - JPEG
+  - DRO
+  - banding
+  - in-camera processing
